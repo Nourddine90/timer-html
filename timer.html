@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Timer Online</title>
+<style>
+body{margin:0;background:#000;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:Arial,sans-serif;flex-direction:column}
+h1{margin-bottom:20px;font-size:24px;color:#00ffcc}
+#time{font-size:48px;font-weight:bold;margin:20px 0}
+button{padding:10px 20px;margin:5px;background:#00ffcc;border:none;border-radius:5px;color:#000;font-weight:bold;cursor:pointer}
+input{padding:10px;border-radius:5px;border:none;text-align:center}
+a{color:#00ffcc;margin-top:20px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>⏱️ Online Timer</h1>
+<input type="number" id="minutes" placeholder="Minutes" min="1">
+<div id="time">00:00</div>
+<div>
+<button onclick="startTimer()">Start</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+<a href="index.html">← Back to Clock</a>
+<script>
+let timer;
+function startTimer(){
+clearInterval(timer);
+let min=document.getElementById('minutes').value||1;
+let sec=min*60;
+timer=setInterval(()=>{
+let m=String(Math.floor(sec/60)).padStart(2,'0');
+let s=String(sec%60).padStart(2,'0');
+document.getElementById('time').textContent=`${m}:${s}`;
+if(sec--<=0)clearInterval(timer);
+},1000)}
+function resetTimer(){clearInterval(timer);document.getElementById('time').textContent='00:00'}
+</script>
+</body>
+</html>Is
+
